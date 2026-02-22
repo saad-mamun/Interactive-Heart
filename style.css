@@ -1,0 +1,52 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+    margin: 0;
+}
+
+.heart {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: #ff4d4d;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Creating the rounded tops of the heart */
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background-color: #ff4d4d;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+/* Positioning the lobes */
+.heart::before {
+    top: -50px;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: 50px;
+}
+
+/* This class will be toggled by JavaScript */
+.heart.is-hovered {
+    transform: rotate(-45deg) scale(1.2);
+    background-color: #ff0000;
+}
+
+.heart.is-hovered::before,
+.heart.is-hovered::after {
+    background-color: #ff0000;
+}
